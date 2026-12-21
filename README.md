@@ -55,9 +55,11 @@ A SID file contains a program, not a list of instruments, so they are worked out
 ./sid-to-reaper Commando.sid Commando.RPP
 ```
 
-It writes the whole song, up to where it repeats. `--song 3` takes another song of the file, and `--seconds 60` stops earlier. Install SidReaper first, then open the project in REAPER.
+It writes the whole song, up to where it repeats or ends. `--song 3` takes another song of the file, and `--seconds 60` stops earlier. Install SidReaper first, then open the project in REAPER.
 
 The project holds one SidReaper in Multi mode, so all three voices share a chip as they did in the C64. Below it are three MIDI tracks, one per voice. Everything that changes within a note is an automation lane: waveforms, arpeggios, slides, pulse width, envelopes and filter. You can move notes, mute voices or change the chip.
+
+Every other setting the arrangement needs, such as the play mode, the voices and their envelopes, is held by a hidden automation lane of one point. So loading an instrument or a preset on the panel does not undo the project: REAPER sets them back as it plays. Stereo, output gain and the chip itself stay free to change.
 
 - The first bar is silent. In it the tune sets up the chip, which decides how the first envelopes run. Keep it in place.
 - Notes and automation sit up to a few milliseconds after the grid, at the moment the tune made each change. A SID's envelopes depend on that, so quantizing them changes the sound.
