@@ -4,6 +4,8 @@ A VST3 instrument for Windows and Linux built around the Commodore 64's sound ch
 
 The sound comes from reSIDfp, the cycle-exact emulation behind sidplayfp. Played through SidReaper on one chip, the 16 bundled tunes match stock sidplayfp almost bit for bit: at least 99.8% of the samples are identical, and the rest differ by at most 3 steps of 16-bit audio.
 
+> **Beta software:** SidReaper is in beta and it has bugs. Some songs may not play, or may play incorrectly, in the plug-in or after conversion with `sid-to-reaper`.
+
 > **Source code:** this repository holds the release bundles only. The source code will be provided here later.
 
 ## Download
