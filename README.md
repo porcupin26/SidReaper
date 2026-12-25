@@ -94,7 +94,7 @@ Most factory sounds are in stereo. Init, the basses and the drums are mono.
 **LOAD TO**, under the instrument list, says where the next instrument you choose goes. **ALL** loads the whole sound, as before. **V1**, **V2** or **V3** puts the chosen instrument on that voice only and leaves the other two alone. That works for instruments from a tune, from MY SOUNDS and from FACTORY, so you can take a bass from one tune, a lead from another and a drum from a third.
 
 - In **Poly** mode, the first instrument placed on one voice switches the play mode to **Stack**. Then every note plays all three voices together, as one sound.
-- In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. Clicking an instrument and the keyboard at the bottom play the voice LOAD TO points at.
+- In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. Clicking an instrument plays the voice it went to. The keyboard at the bottom plays all three voices together, so you hear them as one sound. Projects from `sid-to-reaper` are in Multi mode.
 - The chip has one filter and one player, so they come from the newest instrument that uses them.
 - Sync and ring modulation take the oscillator of the voice before, so on a voice of its own, an instrument that uses them takes it from whatever is on that voice now.
 - The name shows each voice's instrument, such as `Bass Pulse + Lead Saw + Hat`. Press **SAVE AS NEW** to keep the combination.
@@ -130,7 +130,7 @@ Each sounding 6581 takes about 4% of one modern processor core, so a note with D
 
 SidReaper is licensed under GPL-2.0-or-later, because it contains libresidfp and libsidplayfp. The licence and the full credits (`LICENSE` and `THIRD-PARTY.md`) are in every bundle.
 
-- [libresidfp](https://github.com/libsidplayfp/libresidfp) 1.3.0 (modified) and [libsidplayfp](https://github.com/libsidplayfp/libsidplayfp) 3.2.0: GPL-2.0-or-later
+- [libresidfp](https://github.com/libsidplayfp/libresidfp) 1.3.0 (modified) and [libsidplayfp](https://github.com/libsidplayfp/libsidplayfp) 3.3.0: GPL-2.0-or-later
 - [ChipPlayer](https://github.com/porcupin26/chipplayer): the tune server's client, GPL-2.0
 - [VST3 SDK](https://github.com/steinbergmedia/vst3sdk) 3.8.1: MIT
 - [stb_truetype](https://github.com/nothings/stb): MIT or public domain
