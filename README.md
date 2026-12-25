@@ -28,7 +28,7 @@ Rescan plug-ins in your host. SidReaper appears as an instrument by Ridge Lab. I
 
 ## Use a SID tune's instruments
 
-1. Open the **SID TUNE** tab and click a tune. **BROWSE...** opens files from anywhere else. On Windows you can also drop a file on the panel.
+1. Open the **SID TUNE** tab and click a tune. **DISK...** opens files from anywhere else, and **ONLINE** fetches them from a tune server. On Windows you can also drop a file on the panel.
 2. SidReaper runs two minutes of the tune on an emulated C64, which takes a second or two, and lists the instruments it found. Each line shows the note it was mostly heard at and how often it was played. Use the arrows to switch to another song in the file.
 3. Click an instrument to load and hear it. **PLAY TUNE** plays the original, for comparison.
 
@@ -40,6 +40,17 @@ Put `.sid` files into the folder `SidReaper Tunes`, next to `SidReaper.vst3` in 
 - **Linux:** `~/.vst3/SidReaper Tunes`
 
 Sixteen well-known tunes come with the plug-in. The `README.md` in their folder says whose they are.
+
+### Tunes from the internet
+
+**ONLINE** connects to a tune server that speaks [ChipPlayer's API](https://github.com/porcupin26/chipplayer/blob/main/docs/server-api.md). The one typed in already is `chipplayer.dsys.org`, which offers the whole [High Voltage SID Collection](https://www.hvsc.c64.org), more than 50,000 C64 tunes. SidReaper lists only SID tunes from it.
+
+- Click folders to open them, and `..` to go back. **MORE...** at the end of a long list fetches the next part.
+- Click the search field, type a title or a composer and press Enter.
+- Click a tune to fetch it and list its instruments, as with a tune on your disk. It is stored in your project, so the project opens without the server.
+- Click the address at the bottom to use another server.
+
+SidReaper contacts the server only when you press ONLINE. Each request names the plug-in, its version and your system (`SidReaper/1.3.0 (Linux)`), nothing else. On Linux it needs libcurl, which nearly every distribution has. On Windows it uses the system's own WinHTTP.
 
 ### Good to know
 
@@ -78,6 +89,16 @@ The same settings apply to **PLAY TUNE**, and they stay when you choose an instr
 
 Most factory sounds are in stereo. Init, the basses and the drums are mono.
 
+## One instrument per voice
+
+**LOAD TO**, under the instrument list, says where the next instrument you choose goes. **ALL** loads the whole sound, as before. **V1**, **V2** or **V3** puts the chosen instrument on that voice only and leaves the other two alone. That works for instruments from a tune, from MY SOUNDS and from FACTORY, so you can take a bass from one tune, a lead from another and a drum from a third.
+
+- In **Poly** mode, the first instrument placed on one voice switches the play mode to **Stack**. Then every note plays all three voices together, as one sound.
+- In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. Clicking an instrument and the keyboard at the bottom play the voice LOAD TO points at.
+- The chip has one filter and one player, so they come from the newest instrument that uses them.
+- Sync and ring modulation take the oscillator of the voice before, so on a voice of its own, an instrument that uses them takes it from whatever is on that voice now.
+- The name shows each voice's instrument, such as `Bass Pulse + Lead Saw + Hat`. Press **SAVE AS NEW** to keep the combination.
+
 ## Save a sound
 
 Press **SAVE AS NEW**, type a name and press Enter. The sound appears under **MY SOUNDS**. It is an ordinary `.vstpreset` file, so your host's preset browser can open it too:
@@ -110,6 +131,7 @@ Each sounding 6581 takes about 4% of one modern processor core, so a note with D
 SidReaper is licensed under GPL-2.0-or-later, because it contains libresidfp and libsidplayfp. The licence and the full credits (`LICENSE` and `THIRD-PARTY.md`) are in every bundle.
 
 - [libresidfp](https://github.com/libsidplayfp/libresidfp) 1.3.0 (modified) and [libsidplayfp](https://github.com/libsidplayfp/libsidplayfp) 3.2.0: GPL-2.0-or-later
+- [ChipPlayer](https://github.com/porcupin26/chipplayer): the tune server's client, GPL-2.0
 - [VST3 SDK](https://github.com/steinbergmedia/vst3sdk) 3.8.1: MIT
 - [stb_truetype](https://github.com/nothings/stb): MIT or public domain
 - [DejaVu fonts](https://dejavu-fonts.github.io): Bitstream Vera licence
