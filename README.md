@@ -94,7 +94,8 @@ Most factory sounds are in stereo. Init, the basses and the drums are mono.
 **LOAD TO**, under the instrument list, says where the next instrument you choose goes. **ALL** loads the whole sound, as before. **V1**, **V2** or **V3** puts the chosen instrument on that voice only and leaves the other two alone. That works for instruments from a tune, from MY SOUNDS and from FACTORY, so you can take a bass from one tune, a lead from another and a drum from a third.
 
 - In **Poly** mode, the first instrument placed on one voice switches the play mode to **Stack**. Then every note plays all three voices together, as one sound.
-- In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. Clicking an instrument plays the voice it went to. The keyboard at the bottom plays all three voices together, so you hear them as one sound. Projects from `sid-to-reaper` are in Multi mode.
+- In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. The keyboard at the bottom plays all three voices together, so you hear them as one sound. Projects from `sid-to-reaper` are in Multi mode.
+- With **Play on click** on, clicking an instrument plays only that instrument, on the voice it went to, whatever is on the other two.
 - The chip has one filter and one player, so they come from the newest instrument that uses them.
 - Sync and ring modulation take the oscillator of the voice before, so on a voice of its own, an instrument that uses them takes it from whatever is on that voice now.
 - The name shows each voice's instrument, such as `Bass Pulse + Lead Saw + Hat`. Press **SAVE AS NEW** to keep the combination.
@@ -121,6 +122,8 @@ Drag a knob up or down. Hold Shift for fine steps, use the wheel, or right-click
   - **Multi:** MIDI channels 1, 2 and 3 play voices 1, 2 and 3. With RESTART on *Raw*, a voice also follows its controls between notes.
   - **PLAYER** is the number of ticks per second. C64 tunes mostly use 50. Higher is smoother.
   - **ADSR RESTART** deals with the SID's habit of starting some notes up to 33 ms late. *Tight* avoids it on free voices. *Hard 1* and *Hard 2* also restart sounding voices cleanly, one or two ticks later. *Raw* leaves the chip alone.
+
+**Play from the computer keyboard:** click anywhere on the panel that is not a text field, then play. **A S D F G H J K L ;** are the white keys from C4, and **W E T Y U O P** the black ones between them. **Z** and **X** move an octave down or up, and **C** and **V** lower or raise the velocity. The keys light up on the keyboard at the bottom. The panel keeps the keys until you click outside it, so REAPER's own shortcuts, such as Space, wait until then. If REAPER keeps the keys to itself, turn on *Send all keyboard input to plug-in* in the FX window's menu.
 
 The top right shows the output, with a second trace for the right side when it differs, and the registers $D400–$D418 as they are on the chip. With DUAL SID on they are those of the left chip, except for voices that sound only on the right. Audio sent to the plug-in's side-chain input reaches the chip's EXT IN pin when **EXT IN** is turned up.
 
