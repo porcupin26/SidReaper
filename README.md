@@ -30,7 +30,7 @@ Rescan plug-ins in your host. SidReaper appears as an instrument by Ridge Lab. I
 
 1. Open the **SID TUNE** tab and click a tune. **DISK...** opens files from anywhere else, and **ONLINE** fetches them from a tune server. On Windows you can also drop a file on the panel.
 2. SidReaper runs two minutes of the tune on an emulated C64, which takes a second or two, and lists the instruments it found. Each line shows the note it was mostly heard at and how often it was played. Use the arrows to switch to another song in the file.
-3. Click an instrument to load and hear it. **PLAY TUNE** plays the original, for comparison.
+3. Click an instrument to hear it, then press **LOAD** below the list, or double-click it, to load it. A click alone never changes your sound. **PLAY TUNE** plays the original, for comparison. While it plays, the list marks the instruments sounding at that moment with the voices that play them, such as `▶ 1 3`, and the line under the name reads like `NOW   V1 Bass Pulse   V2 Lead Saw   V3 Hat Noise`.
 
 ### Add your own tunes
 
@@ -91,11 +91,11 @@ Most factory sounds are in stereo. Init, the basses and the drums are mono.
 
 ## One instrument per voice
 
-**LOAD TO**, under the instrument list, says where the next instrument you choose goes. **ALL** loads the whole sound, as before. **V1**, **V2** or **V3** puts the chosen instrument on that voice only and leaves the other two alone. That works for instruments from a tune, from MY SOUNDS and from FACTORY, so you can take a bass from one tune, a lead from another and a drum from a third.
+The row under the instrument list reads **LOAD** to **ALL**, **V1**, **V2** or **V3**. Click an instrument to hear it, then press LOAD, or double-click the instrument. **ALL** replaces the whole sound; an instrument from a tune then goes on all three voices. **MODE** in the PLAY panel decides how they play: in **Layer**, the default, every note plays all three at the same time; in **Cycle**, each note takes the next voice, so three notes can sound on one chip. Sounds from MY SOUNDS and FACTORY load exactly as they were saved. **V1**, **V2** or **V3** puts the instrument on that voice only and leaves the other two alone. That works for instruments from a tune, from MY SOUNDS and from FACTORY, so you can take a bass from one tune, a lead from another and a drum from a third. Clicking the big number of a voice chooses it as well, and clicking it again goes back to ALL. The chosen voice has a frame in its colour and a **LOADS HERE** label, the line under the name says where LOAD will put the instrument under the mouse, and the voice lights up briefly when an instrument lands in it.
 
-- In **Poly** mode, the first instrument placed on one voice switches the play mode to **Stack**. Then every note plays all three voices together, as one sound.
+- In **Cycle** mode, the first instrument placed on one voice switches the play mode to **Layer**. Then every note plays all three voices together, as one sound.
 - In **Multi** mode, the voices stay apart: MIDI channels 1, 2 and 3 play voices 1, 2 and 3. The keyboard at the bottom plays all three voices together, so you hear them as one sound. Projects from `sid-to-reaper` are in Multi mode.
-- With **Play on click** on, clicking an instrument plays only that instrument, on the voice it went to, whatever is on the other two.
+- With **Play on click** on, clicking an instrument plays it alone, without your current sound and without changing it.
 - The chip has one filter and one player, so they come from the newest instrument that uses them.
 - Sync and ring modulation take the oscillator of the voice before, so on a voice of its own, an instrument that uses them takes it from whatever is on that voice now.
 - The name shows each voice's instrument, such as `Bass Pulse + Lead Saw + Hat`. Press **SAVE AS NEW** to keep the combination.
@@ -117,8 +117,8 @@ Drag a knob up or down. Hold Shift for fine steps, use the wheel, or right-click
 - **Chip** selects the model, clock and filter capacitors, and how an individual chip varies.
 - **Program** is what gives C64 music its character: a table that changes waveform, pitch, pulse width or cutoff on every player tick. Draw in it with the mouse. Click the ruler to set where it repeats from, or right-click the ruler to hold the last step. In the pitch program, right-click a step to fix its pitch, as in a drum.
 - **Play** decides how notes reach the chips:
-  - **Stack:** every note gets a whole chip, with all three voices. **SIDS** sets how many notes can sound.
-  - **Poly:** three notes share a chip, all using voice 1's settings.
+  - **Layer** (the default): every note plays all three voices at the same time, on a chip of its own. **SIDS** sets how many notes can sound.
+  - **Cycle:** notes take turns on the voices, three to a chip, all using voice 1's settings.
   - **Multi:** MIDI channels 1, 2 and 3 play voices 1, 2 and 3. With RESTART on *Raw*, a voice also follows its controls between notes.
   - **PLAYER** is the number of ticks per second. C64 tunes mostly use 50. Higher is smoother.
   - **ADSR RESTART** deals with the SID's habit of starting some notes up to 33 ms late. *Tight* avoids it on free voices. *Hard 1* and *Hard 2* also restart sounding voices cleanly, one or two ticks later. *Raw* leaves the chip alone.
